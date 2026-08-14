@@ -892,28 +892,30 @@
                 if(res) {
                     // 更新缺班看板 (亮綠燈)
                     const targetEl = document.getElementById(targetId);
-                    targetEl.classList.remove('border-rose-500/30', 'bg-slate-800');
-                    targetEl.classList.add('border-emerald-500/50', 'bg-emerald-900/20');
-                    
-                    const textEl = targetEl.querySelector(`#${targetId.replace('Shift', 'Text')}`);
-                    if(textEl) textEl.innerHTML = `已指派代班：<span class="text-emerald-400 font-bold">${guardName}</span>`;
-                    
-                    const statusEl = targetEl.querySelector(`#${targetId.replace('Shift', 'Status')}`);
-                    if(statusEl) {
-                        statusEl.classList.replace('text-rose-400', 'text-emerald-400');
-                        statusEl.classList.replace('border-rose-500/50', 'border-emerald-500/50');
-                        statusEl.classList.replace('text-amber-400', 'text-emerald-400');
-                        statusEl.classList.replace('border-amber-500/50', 'border-emerald-500/50');
-                        statusEl.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                    if(targetEl) {
+                        targetEl.innerHTML = `
+                            <div class="flex items-center gap-3 w-full">
+                                <div class="w-10 h-10 rounded-full bg-emerald-900/50 text-emerald-400 flex items-center justify-center font-bold"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <div class="text-white font-bold text-sm">${communityName} <span class="text-emerald-400 text-xs ml-1">已補足</span></div>
+                                    <div class="text-slate-400 text-xs mt-1">代班人員：${guardName}</div>
+                                </div>
+                            </div>
+                        `;
+                        targetEl.className = "bg-emerald-900/20 rounded-xl p-3 border border-emerald-500/50 flex justify-between items-center transition-all duration-500";
                     }
 
-                    // 讓該名機動人員從右邊列表「出勤」(反灰)
-                    const guardEl = document.getElementById(guardCardId);
-                    const btn = guardEl.querySelector('button');
-                    if(btn) {
-                        btn.className = "bg-slate-600 text-slate-300 text-xs font-bold px-3 py-2 rounded-lg cursor-not-allowed";
-                        btn.innerHTML = `<i class="fa-solid fa-truck-fast"></i> 已出勤`;
-                        btn.disabled = true;
+                    // 防呆保護：確保 guardCardId 有值且存在，才執行反灰邏輯
+                    if(guardCardId) {
+                        const guardEl = document.getElementById(guardCardId);
+                        if(guardEl) {
+                            const btn = guardEl.querySelector('button');
+                            if(btn) {
+                                btn.className = "bg-slate-600 text-slate-300 text-xs font-bold px-3 py-2 rounded-lg cursor-not-allowed";
+                                btn.innerHTML = `<i class="fa-solid fa-truck-fast"></i> 已出勤`;
+                                btn.disabled = true;
+                            }
+                        }
                     }
 
                     setTimeout(() => showModal("調派成功", `✅ 系統已自動更新 ${communityName} 的班表，並推播任務至 ${guardName} 的手機。`), 300);
@@ -927,28 +929,26 @@
                 document.getElementById('msgModal').classList.add('hidden');
                 const s1 = document.getElementById('missingShift_1');
                 if(s1) {
-                    s1.className = "bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500";
-                    document.getElementById('missingText_1').innerHTML = `缺額：日班 x 1 <span class="text-rose-400">(王大明 臨時病假)</span>`;
-                    document.getElementById('missingStatus_1').className = "w-10 h-10 rounded-full border-2 border-dashed border-rose-500/50 flex items-center justify-center text-rose-400";
-                    document.getElementById('missingStatus_1').innerHTML = `<i class="fa-solid fa-user-xmark"></i>`;
-                    
-                    const g1 = document.getElementById('guardCard_1');
-                    g1.querySelector('button').className = "bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md transition-all flex items-center gap-1";
-                    g1.querySelector('button').innerHTML = `<i class="fa-solid fa-paper-plane"></i> 派`;
-                    g1.querySelector('button').disabled = false;
+                    s1.className = "bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500 shadow-[0_0_15px_rgba(244,63,94,0.1)]";
+                    s1.innerHTML = `
+                        <div>
+                            <div class="text-white font-bold text-sm">台北帝寶 <span class="bg-slate-700 text-xs px-2 py-0.5 rounded ml-1 text-slate-300">10/15 (三)</span></div>
+                            <div class="text-slate-400 text-xs mt-1">缺額：日班 x 1 <span class="text-rose-400">(王大明 臨時病假)</span></div>
+                        </div>
+                        <button onclick="simulateDispatch('李機動', '台北帝寶', 'missingShift_1')" class="w-10 h-10 rounded-full border-2 border-dashed border-emerald-500/50 flex items-center justify-center text-emerald-400 hover:bg-emerald-900/50 transition-colors animate-pulse" title="點擊指派機動人員"><i class="fa-solid fa-plus"></i></button>
+                    `;
                 }
                 
                 const s2 = document.getElementById('missingShift_2');
                 if(s2) {
                     s2.className = "bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500";
-                    document.getElementById('missingText_2').innerHTML = `缺額：夜班 x 1 <span class="text-amber-400">(依合約指定機動支援)</span>`;
-                    document.getElementById('missingStatus_2').className = "w-10 h-10 rounded-full border-2 border-dashed border-amber-500/50 flex items-center justify-center text-amber-400";
-                    document.getElementById('missingStatus_2').innerHTML = `<i class="fa-solid fa-user-clock"></i>`;
-                    
-                    const g2 = document.getElementById('guardCard_2');
-                    g2.querySelector('button').className = "bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md transition-all flex items-center gap-1";
-                    g2.querySelector('button').innerHTML = `<i class="fa-solid fa-paper-plane"></i> 派`;
-                    g2.querySelector('button').disabled = false;
+                    s2.innerHTML = `
+                        <div>
+                            <div class="text-white font-bold text-sm">信義商辦 <span class="bg-slate-700 text-xs px-2 py-0.5 rounded ml-1 text-slate-300">10/16 (四)</span></div>
+                            <div class="text-slate-400 text-xs mt-1">缺額：夜班 x 1 <span class="text-amber-400">(依合約指定機動支援)</span></div>
+                        </div>
+                        <button onclick="simulateDispatch('陳外調', '信義商辦', 'missingShift_2')" class="w-10 h-10 rounded-full border-2 border-dashed border-emerald-500/50 flex items-center justify-center text-emerald-400 hover:bg-emerald-900/50 transition-colors"><i class="fa-solid fa-plus"></i></button>
+                    `;
                 }
             }, 800);
         };

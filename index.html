@@ -124,6 +124,7 @@
                     <button onclick="switchTab('tab-employee')" class="tab-btn border-transparent text-slate-500 hover:text-indigo-600 hover:border-slate-300 whitespace-nowrap py-3 px-3 border-b-2 font-medium text-sm flex items-center gap-2 transition-colors hover:bg-slate-50" id="btn-tab-employee"><i class="fa-solid fa-mobile-screen"></i> 手機端專區</button>
                     <button onclick="switchTab('tab-guide')" class="tab-btn border-transparent text-slate-500 hover:text-indigo-600 hover:border-slate-300 whitespace-nowrap py-3 px-3 border-b-2 font-medium text-sm flex items-center gap-2 transition-colors hover:bg-slate-50" id="btn-tab-guide"><i class="fa-solid fa-book-open"></i> 操作手冊</button>
                     <button onclick="switchTab('tab-consultant')" class="tab-btn border-transparent text-slate-500 hover:text-indigo-600 hover:border-slate-300 whitespace-nowrap py-3 px-3 border-b-2 font-medium text-sm flex items-center gap-2 transition-colors hover:bg-slate-50" id="btn-tab-consultant"><i class="fa-solid fa-id-badge"></i> 顧問簡介</button>
+                    <button onclick="switchTab('tab-roadmap')" class="tab-btn border-transparent text-slate-500 hover:text-rose-600 hover:border-rose-300 whitespace-nowrap py-3 px-3 border-b-2 font-medium text-sm flex items-center gap-2 transition-colors hover:bg-rose-50" id="btn-tab-roadmap"><i class="fa-solid fa-map-location-dot text-rose-500"></i> 升級藍圖與需求解析</button>
                 </div>
             </div>
         </div>
@@ -636,6 +637,147 @@
                 </div>
             </div>
 
+            <!-- 🚀 Roadmap & Requirement Analysis Tab -->
+            <div id="tab-roadmap" class="tab-content hidden animate-fade-in py-6">
+                <div class="max-w-6xl mx-auto space-y-8">
+                    
+                    <!-- 顧問洞察與痛點打擊 -->
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-10 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-rose-50 rounded-bl-full -z-10 opacity-50 pointer-events-none"></div>
+                        
+                        <div class="mb-8 border-b border-slate-100 pb-5">
+                            <h2 class="text-2xl md:text-3xl font-black text-slate-800 flex items-center gap-3">
+                                <div class="bg-rose-100 w-12 h-12 rounded-xl flex items-center justify-center text-rose-600 shadow-sm"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                                傳統排班軟體的死穴 vs. AI 智慧降維打擊
+                            </h2>
+                            <p class="text-slate-500 text-sm mt-2 font-medium ml-1">排早晚班、算時數，任何系統都做得到。但貴集團旗下高達 80 個社區，真正面臨的極限挑戰，是傳統軟體無法解決的「動態突發狀況」。</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- 傳統系統的死穴 -->
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-black text-rose-800 flex items-center gap-2 mb-4"><i class="fa-solid fa-xmark-circle"></i> 現有傳統系統的 3 大無解痛點</h3>
+                                
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex gap-4">
+                                    <div class="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-200 text-rose-500 font-black">1</div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">牽一髮動全身的「骨牌效應」</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">遇到臨時請假或調假 (需求 10)，傳統系統只能留空，主任手動補人卻常導致 A 補 B、B 缺 C，甚至違反勞基法，最後整張班表崩潰。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex gap-4">
+                                    <div class="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-200 text-rose-500 font-black">2</div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">各自為政的「資訊孤島」</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">80 個社區缺乏橫向聯繫。A 社區缺人，B 社區的機動保全明明有空卻無法自動媒合 (需求 6,7,9)，只能靠主任狂打電話借人。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex gap-4">
+                                    <div class="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-200 text-rose-500 font-black">3</div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-1 text-sm">無法處理「人情世故」的刁鑽規則</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">「休假間隔3天」、「不連休」、「老李大夜後必休一天」(需求 5)。傳統系統只有死板的下拉選單，根本無法應付這種極端自訂邏輯。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI 的降維打擊 -->
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-black text-indigo-900 flex items-center gap-2 mb-4"><i class="fa-solid fa-rocket text-indigo-500"></i> 本系統的企業級解決方案 (Phase 2 & 3)</h3>
+                                
+                                <div class="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100 flex gap-4 relative overflow-hidden">
+                                    <div class="absolute right-0 top-0 h-full w-1 bg-indigo-500"></div>
+                                    <div class="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-indigo-200 text-indigo-600"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-indigo-900 mb-1 text-sm">局部鎖定 & AI 智慧代班演算</h4>
+                                        <p class="text-xs text-indigo-700/80 leading-relaxed">結合 Google OR-Tools 求解器，當突發缺班時，一鍵鎖定既有班表，AI 只針對「缺口」尋找影響最小、成本最低的補班方案，不再牽一髮動全身。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100 flex gap-4 relative overflow-hidden">
+                                    <div class="absolute right-0 top-0 h-full w-1 bg-indigo-500"></div>
+                                    <div class="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-indigo-200 text-indigo-600"><i class="fa-solid fa-satellite-dish"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-indigo-900 mb-1 text-sm">Uber 化全域機動調派中心</h4>
+                                        <p class="text-xs text-indigo-700/80 leading-relaxed">打通 80 個社區底層資料庫。缺人時，系統自動掃描半徑 5 公里內、未達工時上限的機動保全，督導一鍵派單，保全手機即時接收任務。</p>
+                                    </div>
+                                </div>
+                                <div class="bg-indigo-50/50 p-4 rounded-2xl border border-indigo-100 flex gap-4 relative overflow-hidden">
+                                    <div class="absolute right-0 top-0 h-full w-1 bg-indigo-500"></div>
+                                    <div class="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-indigo-200 text-indigo-600"><i class="fa-solid fa-brain"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-indigo-900 mb-1 text-sm">NLP 自然語言規則轉譯器</h4>
+                                        <p class="text-xs text-indigo-700/80 leading-relaxed">利用 Gemini AI，主任只要打字輸入白話文（如：老李只能上日班），系統直接轉為底層數學限制式，徹底消滅繁瑣的系統設定表單。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 機動調派中心概念預覽 (Mockup) -->
+                    <div class="bg-slate-900 rounded-3xl shadow-2xl border border-slate-800 p-1 md:p-2 overflow-hidden relative mt-8">
+                        <div class="bg-slate-800/80 backdrop-blur-xl rounded-[1.25rem] p-6 md:p-8 relative z-10">
+                            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                                <div>
+                                    <h3 class="text-xl font-black text-white flex items-center gap-2"><i class="fa-solid fa-network-wired text-emerald-400"></i> 集團戰情：全域機動調派中心 (動態預覽)</h3>
+                                    <p class="text-slate-400 text-xs mt-1">打破資訊孤島。點擊右側待命人員的「派」按鈕，體驗跨區人力一鍵媒合的流暢感。</p>
+                                </div>
+                                <button onclick="resetDispatchDemo()" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-lg flex items-center gap-2 border border-white/20 transition-colors"><i class="fa-solid fa-rotate-right"></i> 狀態重置</button>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 缺額看板 -->
+                                <div class="bg-black/40 rounded-2xl p-5 border border-slate-700">
+                                    <h4 class="text-rose-400 font-bold text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> 待救援缺額 (臨時請假/人力不足)</h4>
+                                    <div class="space-y-3" id="missingShiftsList">
+                                        <div id="missingShift_1" class="bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500 shadow-[0_0_15px_rgba(244,63,94,0.1)]">
+                                            <div>
+                                                <div class="text-white font-bold text-sm">台北帝寶 <span class="bg-slate-700 text-xs px-2 py-0.5 rounded ml-1 text-slate-300">10/15 (三)</span></div>
+                                                <div class="text-slate-400 text-xs mt-1">缺額：日班 x 1 <span class="text-rose-400">(王大明 臨時病假)</span></div>
+                                            </div>
+                                            <button onclick="simulateDispatch('李機動', '台北帝寶', 'missingShift_1')" class="w-10 h-10 rounded-full border-2 border-dashed border-emerald-500/50 flex items-center justify-center text-emerald-400 hover:bg-emerald-900/50 transition-colors animate-pulse" title="點擊指派機動人員"><i class="fa-solid fa-plus"></i></button>
+                                        </div>
+                                        <div id="missingShift_2" class="bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500">
+                                            <div>
+                                                <div class="text-white font-bold text-sm">信義商辦 <span class="bg-slate-700 text-xs px-2 py-0.5 rounded ml-1 text-slate-300">10/16 (四)</span></div>
+                                                <div class="text-slate-400 text-xs mt-1">缺額：夜班 x 1 <span class="text-amber-400">(依合約指定機動支援)</span></div>
+                                            </div>
+                                            <button onclick="simulateDispatch('陳外調', '信義商辦', 'missingShift_2')" class="w-10 h-10 rounded-full border-2 border-dashed border-emerald-500/50 flex items-center justify-center text-emerald-400 hover:bg-emerald-900/50 transition-colors"><i class="fa-solid fa-plus"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 機動大隊清單 -->
+                                <div class="bg-black/40 rounded-2xl p-5 border border-slate-700">
+                                    <h4 class="text-emerald-400 font-bold text-sm mb-4 flex items-center gap-2"><i class="fa-solid fa-user-ninja"></i> 待命機動人員池 (跨區調度)</h4>
+                                    <div class="space-y-3">
+                                        <div class="bg-slate-800 rounded-xl p-3 border border-slate-600 flex justify-between items-center hover:border-emerald-500/50 transition-colors cursor-pointer group">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-emerald-900/50 text-emerald-400 flex items-center justify-center font-bold">李</div>
+                                                <div>
+                                                    <div class="text-white font-bold text-sm">李機動 <span class="bg-emerald-900/50 text-emerald-400 text-[10px] px-2 py-0.5 rounded border border-emerald-700/50 ml-1">北區待命</span></div>
+                                                    <div class="text-slate-400 text-xs mt-1 group-hover:text-emerald-200 transition-colors">時數餘額：60hr | 距帝寶：2.5km</div>
+                                                </div>
+                                            </div>
+                                            <div class="text-emerald-500 text-xs font-bold bg-emerald-900/30 px-3 py-1.5 rounded-lg border border-emerald-800/50">閒置中</div>
+                                        </div>
+                                        <div class="bg-slate-800 rounded-xl p-3 border border-slate-600 flex justify-between items-center hover:border-emerald-500/50 transition-colors cursor-pointer group">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-full bg-blue-900/50 text-blue-400 flex items-center justify-center font-bold">陳</div>
+                                                <div>
+                                                    <div class="text-white font-bold text-sm">陳外調 <span class="bg-rose-900/50 text-rose-400 text-[10px] px-2 py-0.5 rounded border border-rose-700/50 ml-1">外部特約</span></div>
+                                                    <div class="text-slate-400 text-xs mt-1 group-hover:text-blue-200 transition-colors">專案計費 | 具備商辦執照</div>
+                                                </div>
+                                            </div>
+                                            <div class="text-emerald-500 text-xs font-bold bg-emerald-900/30 px-3 py-1.5 rounded-lg border border-emerald-800/50">閒置中</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </main>
 
         <!-- 版權宣告 -->
@@ -742,6 +884,75 @@
 
     <!-- 🚀 Core JavaScript Logic -->
     <script type="module">
+        
+        // --- 戰情室互動 Demo 邏輯 ---
+        window.simulateDispatch = (guardName, communityName, targetId, guardCardId) => {
+            showModal("執行跨區調派", `確定要指派 <b>${guardName}</b> 前往 <b>${communityName}</b> 支援缺班嗎？`, true)
+            .then(res => {
+                if(res) {
+                    // 更新缺班看板 (亮綠燈)
+                    const targetEl = document.getElementById(targetId);
+                    targetEl.classList.remove('border-rose-500/30', 'bg-slate-800');
+                    targetEl.classList.add('border-emerald-500/50', 'bg-emerald-900/20');
+                    
+                    const textEl = targetEl.querySelector(`#${targetId.replace('Shift', 'Text')}`);
+                    if(textEl) textEl.innerHTML = `已指派代班：<span class="text-emerald-400 font-bold">${guardName}</span>`;
+                    
+                    const statusEl = targetEl.querySelector(`#${targetId.replace('Shift', 'Status')}`);
+                    if(statusEl) {
+                        statusEl.classList.replace('text-rose-400', 'text-emerald-400');
+                        statusEl.classList.replace('border-rose-500/50', 'border-emerald-500/50');
+                        statusEl.classList.replace('text-amber-400', 'text-emerald-400');
+                        statusEl.classList.replace('border-amber-500/50', 'border-emerald-500/50');
+                        statusEl.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                    }
+
+                    // 讓該名機動人員從右邊列表「出勤」(反灰)
+                    const guardEl = document.getElementById(guardCardId);
+                    const btn = guardEl.querySelector('button');
+                    if(btn) {
+                        btn.className = "bg-slate-600 text-slate-300 text-xs font-bold px-3 py-2 rounded-lg cursor-not-allowed";
+                        btn.innerHTML = `<i class="fa-solid fa-truck-fast"></i> 已出勤`;
+                        btn.disabled = true;
+                    }
+
+                    setTimeout(() => showModal("調派成功", `✅ 系統已自動更新 ${communityName} 的班表，並推播任務至 ${guardName} 的手機。`), 300);
+                }
+            });
+        };
+
+        window.resetDispatchDemo = () => {
+            showModal("重設展示區", "正在重置戰情室資料，請稍候...");
+            setTimeout(() => {
+                document.getElementById('msgModal').classList.add('hidden');
+                const s1 = document.getElementById('missingShift_1');
+                if(s1) {
+                    s1.className = "bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500";
+                    document.getElementById('missingText_1').innerHTML = `缺額：日班 x 1 <span class="text-rose-400">(王大明 臨時病假)</span>`;
+                    document.getElementById('missingStatus_1').className = "w-10 h-10 rounded-full border-2 border-dashed border-rose-500/50 flex items-center justify-center text-rose-400";
+                    document.getElementById('missingStatus_1').innerHTML = `<i class="fa-solid fa-user-xmark"></i>`;
+                    
+                    const g1 = document.getElementById('guardCard_1');
+                    g1.querySelector('button').className = "bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md transition-all flex items-center gap-1";
+                    g1.querySelector('button').innerHTML = `<i class="fa-solid fa-paper-plane"></i> 派`;
+                    g1.querySelector('button').disabled = false;
+                }
+                
+                const s2 = document.getElementById('missingShift_2');
+                if(s2) {
+                    s2.className = "bg-slate-800 rounded-xl p-3 border border-rose-500/30 flex justify-between items-center transition-all duration-500";
+                    document.getElementById('missingText_2').innerHTML = `缺額：夜班 x 1 <span class="text-amber-400">(依合約指定機動支援)</span>`;
+                    document.getElementById('missingStatus_2').className = "w-10 h-10 rounded-full border-2 border-dashed border-amber-500/50 flex items-center justify-center text-amber-400";
+                    document.getElementById('missingStatus_2').innerHTML = `<i class="fa-solid fa-user-clock"></i>`;
+                    
+                    const g2 = document.getElementById('guardCard_2');
+                    g2.querySelector('button').className = "bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-md transition-all flex items-center gap-1";
+                    g2.querySelector('button').innerHTML = `<i class="fa-solid fa-paper-plane"></i> 派`;
+                    g2.querySelector('button').disabled = false;
+                }
+            }, 800);
+        };
+
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, collection, getDocs, addDoc, updateDoc, deleteDoc, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -856,11 +1067,11 @@
 
         function updateUIPermissions() {
             const isGuardOnly = currentUserRoles.includes('guard') && currentUserRoles.length === 1;
-            const tRules = document.getElementById('btn-tab-rules'), tPer = document.getElementById('btn-tab-personnel'), tSch = document.getElementById('btn-tab-schedule'), tAdm = document.getElementById('btn-tab-admin');
+            const tRules = document.getElementById('btn-tab-rules'), tPer = document.getElementById('btn-tab-personnel'), tSch = document.getElementById('btn-tab-schedule'), tAdm = document.getElementById('btn-tab-admin'), tRoadmap = document.getElementById('btn-tab-roadmap');
             if (isGuardOnly) { 
-                tRules.style.display='none'; tPer.style.display='none'; tSch.style.display='none'; tAdm.style.display='none'; switchTab('tab-employee'); 
+                tRules.style.display='none'; tPer.style.display='none'; tSch.style.display='none'; tAdm.style.display='none'; if(tRoadmap) tRoadmap.style.display='none'; switchTab('tab-employee'); 
             } else { 
-                tRules.style.display='flex'; tPer.style.display='flex'; tSch.style.display='flex'; tAdm.style.display='flex'; switchTab('tab-schedule'); 
+                tRules.style.display='flex'; tPer.style.display='flex'; tSch.style.display='flex'; tAdm.style.display='flex'; if(tRoadmap) tRoadmap.style.display='flex'; switchTab('tab-schedule'); 
             }
         }
 
@@ -1136,35 +1347,96 @@
         // --- EXCEL Import (暴力二維掃描法) ---
         window.handleFileSelect = (e) => {
             const f = e.target.files[0]; if(!f) return;
-            document.getElementById('fileList').innerHTML = `<li class="font-bold text-slate-700 bg-white p-2 rounded border"><i class="fa-solid fa-file-excel text-emerald-600 mr-2"></i> ${f.name}</li>`;
+            document.getElementById('fileList').innerHTML = `<li class="font-bold text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm flex items-center"><i class="fa-regular fa-file-excel text-emerald-600 mr-2 text-lg"></i> ${f.name}</li>`;
             document.getElementById('processImportBtn').disabled = false; smartImportFiles = [f];
         };
         window.processSmartImport = async () => {
-            if(!smartImportFiles.length) return; const btn = document.getElementById('processImportBtn'); btn.innerHTML = '解析中...';
+            if(!smartImportFiles.length) return;
+            const btn = document.getElementById('processImportBtn'); 
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> 解析中...';
+            
             try {
-                const buf = await smartImportFiles[0].arrayBuffer(); const ws = XLSX.read(buf).Sheets[XLSX.read(buf).SheetNames[0]];
-                const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
-                let hIdx = -1;
-                for (let i = 0; i < Math.min(10, rows.length); i++) { if (rows[i].join('').toLowerCase().match(/名|保全|員工/)) { hIdx = i; break; } }
-                if (hIdx === -1) throw new Error("找不到姓名標題列");
+                const f = smartImportFiles[0]; 
+                const buf = await f.arrayBuffer(); 
+                const wb = XLSX.read(buf);
+                const ws = wb.Sheets[wb.SheetNames[0]];
                 
-                const headers = rows[hIdx].map(h => String(h).trim().toLowerCase());
-                const nameIdx = headers.findIndex(h => h.match(/名|保全|員工/)), phoneIdx = headers.findIndex(h => h.match(/話|機|聯絡/)), statusIdx = headers.findIndex(h => h.match(/態|職/)), ruleIdx = headers.findIndex(h => h.match(/備|限|規|條/));
+                // 1. 強制轉為純文字二維陣列 (header: 1)，完全無視複雜的 Excel 隱藏格式
+                const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+                if (rows.length < 2) throw new Error("Excel 檔案內容似乎是空的。");
+                
+                // 2. 往下掃描最多 10 列，尋找「標題列」到底在哪裡
+                let headerRowIndex = -1;
+                for (let i = 0; i < Math.min(10, rows.length); i++) {
+                    const rowStr = rows[i].join('').toLowerCase();
+                    // 只要這一列的內容包含「名」或「保全」，我們就認定它是標題列
+                    if (rowStr.includes('名') || rowStr.includes('保全')) {
+                        headerRowIndex = i;
+                        break;
+                    }
+                }
+                
+                if (headerRowIndex === -1) throw new Error("找不到標題列。請確認您的 Excel 內有包含「姓名」等字眼的欄位。");
+                
+                // 3. 鎖定每個欄位所在的「水平座標位置 (Index)」
+                const headers = rows[headerRowIndex].map(h => String(h).trim().toLowerCase());
+                const nameIdx = headers.findIndex(h => h.includes('名') || h.includes('保全') || h.includes('員工'));
+                const phoneIdx = headers.findIndex(h => h.includes('話') || h.includes('機') || h.includes('聯絡'));
+                const statusIdx = headers.findIndex(h => h.includes('態') || h.includes('職'));
+                const ruleIdx = headers.findIndex(h => h.includes('備') || h.includes('限') || h.includes('規') || h.includes('條'));
                 
                 let count = 0;
-                for (let i = hIdx + 1; i < rows.length; i++) {
-                    const row = rows[i]; if (!row || row.length === 0) continue;
+                // 4. 從標題列的「下一列」開始往下讀取真實名單
+                for (let i = headerRowIndex + 1; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (!row || row.length === 0) continue;
+                    
                     const nm = nameIdx > -1 ? String(row[nameIdx] || '').trim() : '';
-                    if (nm) {
+                    
+                    // 只要姓名不是空的，就建立資料
+                    if (nm && nm !== 'undefined' && nm !== '') {
                         let statusVal = 'active';
-                        if (statusIdx > -1 && String(row[statusIdx] || '').trim().match(/離|inactive/i)) statusVal = 'inactive';
-                        const obj = { name: nm, phone: phoneIdx > -1 ? String(row[phoneIdx] || '').trim() : '', status: statusVal, rules: ruleIdx > -1 ? String(row[ruleIdx] || '').trim() : '' };
-                        if(isFirebaseReady) await addDoc(collection(db, 'artifacts', APP_ID, 'tenants', currentCommunityId, 'employees'), obj);
+                        if (statusIdx > -1) {
+                            const s = String(row[statusIdx] || '').trim();
+                            if (s.includes('離') || s === 'inactive') statusVal = 'inactive';
+                        }
+                        
+                        const obj = { 
+                            name: nm, 
+                            phone: phoneIdx > -1 ? String(row[phoneIdx] || '').trim() : '', 
+                            status: statusVal, 
+                            rules: ruleIdx > -1 ? String(row[ruleIdx] || '').trim() : '' 
+                        };
+                        
+                        // 寫入對應社區的資料庫
+                        if(isFirebaseReady) { 
+                            await addDoc(collection(db, 'artifacts', APP_ID, 'tenants', currentCommunityId, 'employees'), obj); 
+                        }
                         count++;
                     }
                 }
-                if (count > 0) { showModal("成功", `匯入 ${count} 筆保全資料`); fetchEmployees(); } else { showModal("失敗", "無有效資料"); }
-            } catch(err) { showModal("失敗", err.message); } finally { btn.innerHTML = '執行匯入'; document.getElementById('smartImportFile').value=''; document.getElementById('fileList').innerHTML=''; smartImportFiles=[]; btn.disabled=true; }
+                
+                if (count > 0) {
+                    showModal("匯入成功", `✅ 成功解析並匯入 <b>${count}</b> 筆保全資料！`); 
+                    fetchEmployees();
+                } else {
+                    showModal("匯入失敗", "雖然找到了標題列，但下方似乎沒有填寫任何有效的人員資料。");
+                }
+                
+                document.getElementById('fileList').innerHTML = ''; 
+                smartImportFiles = []; 
+                btn.disabled = true;
+                
+            } catch(err) { 
+                if (err.message.includes("permission") || err.message.includes("Missing")) { 
+                    showModal("資料庫權限阻擋", "<b>匯入失敗：Firebase 權限不足。</b><br>請確認您的身分是否具備寫入權限。"); 
+                } else {
+                    showModal("解析失敗", "讀取 Excel 發生錯誤: " + err.message); 
+                }
+            } finally { 
+                btn.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> 執行匯入'; 
+                document.getElementById('smartImportFile').value = ''; 
+            }
         };
 
         // --- Schedule & Grid Logic ---
